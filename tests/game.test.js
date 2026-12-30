@@ -54,12 +54,18 @@ test('出題は元の一覧を書き換えない', () => {
   assert.deepEqual(ids, copy);
 });
 
-test('60Hz の hell は5コマ以上映る', () => {
-  assert.ok(visibleFrames(0.1, 1 / 60) >= 5);
+test('hell は 60Hz でも 120Hz でも設定どおりの速さで、3コマ以上映る', () => {
+  const { visible } = DIFFICULTIES.hell;
+  assert.equal(visible, 0.06);
+  for (const hz of [60, 120]) {
+    const frames = visibleFrames(visible, 1 / hz);
+    assert.ok(frames >= 3);
+    assert.ok(frames / hz <= visible, `${hz}Hz: ${frames}コマ`);
+  }
 });
 
-test('1コマが1秒かかる処理落ちでも4コマ映る', () => {
-  assert.equal(visibleFrames(0.1, 1), 4);
+test('1コマが1秒かかる処理落ちでも3コマ映る', () => {
+  assert.equal(visibleFrames(DIFFICULTIES.hell.visible, 1), 3);
 });
 
 test('右から左へ動き、始めと終わりは隙間の外にいる', () => {

@@ -6,7 +6,7 @@ export const DIFFICULTIES = {
   normal: { label: 'normal', count: 5, visible: 0.32 },
   hard: { label: 'hard', count: 10, visible: 0.22 },
   super: { label: 'super', count: 15, visible: 0.15 },
-  hell: { label: 'hell', count: 30, visible: 0.1 },
+  hell: { label: 'hell', count: 30, visible: 0.06 },
 };
 
 // 見た目だけの違い。難しさと記録には影響しない
@@ -18,7 +18,8 @@ export const BACKGROUNDS = {
 };
 
 export const WAIT_MAX = 10; // Start! から通過し終えるまでの上限(秒)
-export const MAX_STEP = 1 / 5; // 1コマで進む量の上限。処理落ちで見えないまま終わるのを防ぐ
+// 1コマで進む量の上限。処理落ちしても必ず3コマは映る。visible を 0.06 より短くするなら、ここも上げる
+export const MAX_STEP = 0.28;
 export const GAP_RATIO = 0.6; // 隙間の幅（うんちの幅を 1 とする）
 
 export const TIMING = {

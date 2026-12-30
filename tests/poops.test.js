@@ -54,7 +54,7 @@ test('細い絵や片寄った絵でも、通過中はずっと隙間に見え�
     const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9, `${id}: ${actual}`);
     close(edgesAt(0)[0], gap / 2); // 絵の左端が、隙間の右端から入る
     close(edgesAt(1)[1], -gap / 2); // 絵の右端が、隙間の左端へ抜ける
-    for (const progress of [0.2, 0.4, 0.6, 0.8]) {
+    for (const progress of [0.28, 0.56, 0.84]) {
       const [left, right] = edgesAt(progress);
       assert.ok(Math.min(right, gap / 2) - Math.max(left, -gap / 2) >= 15, `${id} ${progress}`);
     }
