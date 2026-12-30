@@ -452,6 +452,27 @@ export const POOPS = [
 export const POOP_IDS = POOPS.map((poop) => poop.id);
 export const labelOf = (id) => POOPS.find((poop) => poop.id === id).label;
 
+// 絵の左端と右端（全体の幅を 100 とする実測値）。書いていないものは [3, 97]
+// 通過の始まりと終わりを絵の端に合わせるために使う。絵を変えたら測り直す
+const INK = {
+  tall: [18, 82],
+  flat: [1, 99],
+  stick: [30, 70],
+  banana: [10, 97],
+  pebbles: [1, 99],
+  cream: [14, 86],
+  melt: [2, 99],
+  hat: [10, 90],
+  crown: [12, 88],
+  ribbon: [12, 88],
+  horns: [6, 95],
+  cat: [1, 99],
+  wings: [0, 100],
+  leaf: [12, 97],
+  legs: [3, 98],
+};
+export const inkOf = (id) => (INK[id] ?? [3, 97]).map((x) => x / 100);
+
 // 中心が (x, y)、一辺 size の正方形に収まるように描く
 export function drawPoop(ctx, id, { x, y, size }) {
   if (!Object.hasOwn(ART, id)) throw new Error(`知らないうんち: ${id}`);

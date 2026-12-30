@@ -28,8 +28,11 @@ export function createPass(visible) {
 }
 
 // 隙間の中心から、うんちの中心までの横のずれ
-export function passOffset(progress, gapWidth, poopWidth) {
-  return (0.5 - progress) * (gapWidth + poopWidth);
+// ink は絵の左端と右端（0〜1）。細い絵でも、見えている時間を同じにする
+export function passOffset(progress, gapWidth, poopWidth, [left, right] = [0, 1]) {
+  const start = gapWidth / 2 + (0.5 - left) * poopWidth;
+  const end = -gapWidth / 2 + (0.5 - right) * poopWidth;
+  return start + (end - start) * progress;
 }
 
 // 間違えるまでの1プレイ

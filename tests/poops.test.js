@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { COLORS, POOP_IDS, POOPS, drawPoop } from '../js/poops.js';
+import { passOffset } from '../js/game.js';
+import { COLORS, POOP_IDS, POOPS, drawPoop, inkOf } from '../js/poops.js';
 
 // 描画の呼び出しをすべて記録する偽の Canvas
 function record(id) {
@@ -43,4 +44,20 @@ test('Canvas の状態を元に戻す', () => {
 
 test('知らない id はエラーにする', () => {
   assert.throws(() => record('nope'), /nope/);
+});
+
+test('細い絵や片寄った絵でも、通過中はずっと隙間に見えている', () => {
+  const gap = 60;
+  for (const id of POOP_IDS) {
+    const ink = inkOf(id);
+    const edgesAt = (progress) => ink.map((x) => passOffset(progress, gap, 100, ink) + (x - 0.5) * 100);
+    const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9, `${id}: ${actual}`);
+    close(edgesAt(0)[0], gap / 2); // 絵の左端が、隙間の右端から入る
+    close(edgesAt(1)[1], -gap / 2); // 絵の右端が、隙間の左端へ抜ける
+    for (const progress of [0.2, 0.4, 0.6, 0.8]) {
+      const [left, right] = edgesAt(progress);
+      assert.ok(Math.min(right, gap / 2) - Math.max(left, -gap / 2) >= 15, `${id} ${progress}`);
+    }
+  }
+  assert.deepEqual(inkOf('stick'), [0.3, 0.7]);
 });

@@ -12,6 +12,7 @@ const MELODY = [
 ];
 const BASS = [48, 52, 55, 52, 50, 53, 57, 53, 45, 48, 52, 48, 43, 47, 48, 43]; // 4分音符
 const VOLUME = 0.8;
+const LATE = 200; // 再生許可を待ってから鳴らしてよい遅れ(ミリ秒)
 
 export function createAudio({ muted = false } = {}) {
   let ctx = null;
@@ -21,6 +22,7 @@ export function createAudio({ muted = false } = {}) {
   let isMuted = muted;
   let step = 0;
   let nextTime = 0;
+  let resuming = null;
 
   function init() {
     const Context = globalThis.AudioContext ?? globalThis.webkitAudioContext;
@@ -92,8 +94,18 @@ export function createAudio({ muted = false } = {}) {
     }
   }
 
+  function resume() {
+    if (!ctx || ctx.state === 'running') return;
+    resuming = ctx.resume().catch(() => {});
+  }
+
+  // Safari では、最初のタップの直後はまだ鳴らせない。少しだけ待って鳴らす
   const play = (sound) => () => {
-    if (ctx?.state === 'running') sound();
+    if (ctx?.state === 'running') return sound();
+    const asked = Date.now();
+    resuming?.then(() => {
+      if (ctx.state === 'running' && Date.now() - asked < LATE) sound();
+    });
   };
   const notes = (list, delay, gap, volume) => list.forEach((n, i) => {
     tone({ from: midi(n), at: ctx.currentTime + delay + i * gap, length: 0.24, volume });
@@ -103,14 +115,12 @@ export function createAudio({ muted = false } = {}) {
     // ブラウザの制限で、音はユーザー操作の中から始める必要がある
     unlock() {
       if (!ctx && !init()) return;
-      if (ctx.state !== 'running') ctx.resume().catch(() => {});
+      resume();
     },
     pause() {
       if (ctx?.state === 'running') ctx.suspend().catch(() => {});
     },
-    resume() {
-      if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
-    },
+    resume,
     setMuted(value) {
       isMuted = value;
       if (ctx) master.gain.setTargetAtTime(value ? 0 : VOLUME, ctx.currentTime, 0.02);

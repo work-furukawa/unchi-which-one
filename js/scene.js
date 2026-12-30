@@ -1,6 +1,6 @@
 import { GAP_RATIO } from './config.js';
 import { passOffset } from './game.js';
-import { drawPoop } from './poops.js';
+import { drawPoop, inkOf } from './poops.js';
 import { drawBack, drawFront } from './backgrounds.js';
 
 // どの背景でも、うんちと隙間の大きさは同じ
@@ -37,7 +37,7 @@ export function drawScene(c, w, h, { background, poop = null, progress = 0, coun
   c.rect(gap.x - 6, 0, gap.width + 12, h);
   c.clip();
   drawBack(c, background, w, h, gap);
-  if (poop) drawPoop(c, poop, { x: w / 2 + passOffset(progress, gap.width, size), y, size });
+  if (poop) drawPoop(c, poop, { x: w / 2 + passOffset(progress, gap.width, size, inkOf(poop)), y, size });
   c.restore();
   drawFront(c, background, w, h, gap);
   if (countText) drawCount(c, w, h, countText, countAge, reduced);
