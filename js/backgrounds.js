@@ -64,7 +64,7 @@ const room = {
   front(c, w, h, gap) {
     const { ground, size } = gap;
     const [left, right] = edges(gap);
-    const top = ground - size * 1.6;
+    const top = ground - size * 1.95;
     // 壁は、出入り口の上と左右に分けて塗る
     const wall = (x, y, width, height) => {
       c.save();
@@ -174,7 +174,7 @@ const train = {
   },
   front(c, w, h, gap) {
     const { ground, size } = gap;
-    const roof = ground - size * 1.75;
+    const roof = ground - size * 2;
     const floor = ground + 14;
     bothSides(c, w, h, gap, (x, width, side) => {
       rect(c, '#c9efff', x, 0, width, roof + 10);

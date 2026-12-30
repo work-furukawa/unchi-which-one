@@ -256,6 +256,7 @@ function update(now, dt, view) {
     pass.advance(dt);
     view.poop = question.answer;
     view.progress = pass.progress;
+    view.lift = question.lift;
     if (pass.done) enter('passed', now);
   } else if (phase === 'passed') {
     if (elapsed >= TIMING.afterPass) showChoices();

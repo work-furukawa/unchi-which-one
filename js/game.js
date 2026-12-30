@@ -1,7 +1,7 @@
 // ゲームのルール。画面には触れない
 import { MAX_STEP, WAIT_MAX } from './config.js';
 
-export function createQuestion(ids, { count, visible }, random = Math.random) {
+export function createQuestion(ids, { count, visible, lifts }, random = Math.random) {
   const pool = [...ids];
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
@@ -12,6 +12,7 @@ export function createQuestion(ids, { count, visible }, random = Math.random) {
     choices,
     answer: choices[Math.floor(random() * count)],
     delay: random() * (WAIT_MAX - visible),
+    lift: lifts[Math.floor(random() * lifts.length)],
   };
 }
 

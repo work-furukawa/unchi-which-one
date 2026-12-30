@@ -103,3 +103,14 @@ test('自己ベストを超えたときだけ新記録', () => {
   assert.deepEqual(flags, [false, false, true]);
   assert.equal(store.best('easy'), 3);
 });
+
+test('高さは easy・normal が1つ、hard が2つ、super・hell が3つで、すべて出る', () => {
+  const expected = { easy: 1, normal: 1, hard: 2, super: 3, hell: 3 };
+  for (const [id, count] of Object.entries(expected)) {
+    const { lifts } = DIFFICULTIES[id];
+    assert.equal(lifts.length, count, id);
+    const seen = new Set();
+    for (let i = 0; i < 500; i++) seen.add(createQuestion(ids, DIFFICULTIES[id]).lift);
+    assert.deepEqual([...seen].sort(), lifts, id);
+  }
+});

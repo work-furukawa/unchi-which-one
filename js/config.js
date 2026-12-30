@@ -1,12 +1,13 @@
 // 調整用の数値はこのファイルにまとめる
 
 // count: 選択肢の数 / visible: うんちが隙間に見えている時間(秒)。小さいほど速い
+// lifts: 駆け抜ける高さの候補。0 が地面で、1 はうんち1つ分の高さ。問題ごとにどれかになる
 export const DIFFICULTIES = {
-  easy: { label: 'easy', count: 3, visible: 0.45 },
-  normal: { label: 'normal', count: 5, visible: 0.32 },
-  hard: { label: 'hard', count: 10, visible: 0.22 },
-  super: { label: 'super', count: 15, visible: 0.15 },
-  hell: { label: 'hell', count: 30, visible: 0.06 },
+  easy: { label: 'easy', count: 3, visible: 0.45, lifts: [0] },
+  normal: { label: 'normal', count: 5, visible: 0.32, lifts: [0] },
+  hard: { label: 'hard', count: 10, visible: 0.22, lifts: [0, 0.8] },
+  super: { label: 'super', count: 15, visible: 0.15, lifts: [0, 0.4, 0.8] },
+  hell: { label: 'hell', count: 30, visible: 0.06, lifts: [0, 0.4, 0.8] },
 };
 
 // 見た目だけの違い。難しさと記録には影響しない

@@ -4,19 +4,20 @@ import { drawPoop, inkOf } from './poops.js';
 import { drawBack, drawFront } from './backgrounds.js';
 
 // どの背景でも、うんちと隙間の大きさは同じ
-function layout(w, h) {
+export function sceneLayout(w, h) {
   const size = Math.min(w * 0.5, h * 0.36);
   const width = size * GAP_RATIO;
-  const y = h * 0.55;
-  return { size, y, gap: { x: (w - width) / 2, width, ground: y + size / 2, size } };
+  const y = h * 0.62; // 地面を走るときの、うんちの中心
+  const ground = y + size / 2;
+  // Start! は、直後に通過するうんちを隠さないよう足元より下に出す
+  return { size, y, gap: { x: (w - width) / 2, width, ground, size }, startY: (ground + h) / 2 };
 }
 
-function drawCount(c, w, h, text, age, reduced) {
+function drawCount(c, w, h, startY, text, age, reduced) {
   const isStart = text === 'Start!';
   const pop = reduced ? 1 : 1 + 0.5 * Math.max(0, 1 - age / 0.15);
   c.save();
-  // Start! は、直後に通過するうんちを隠さないよう上に出す
-  c.translate(w / 2, h * (isStart ? 0.2 : 0.5));
+  c.translate(w / 2, isStart ? startY : h * 0.5);
   c.scale(pop, pop);
   c.font = `900 ${isStart ? Math.min(w * 0.17, h * 0.13) : Math.min(w * 0.42, h * 0.4)}px "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", system-ui, sans-serif`;
   c.textAlign = 'center';
@@ -30,15 +31,15 @@ function drawCount(c, w, h, text, age, reduced) {
   c.restore();
 }
 
-export function drawScene(c, w, h, { background, poop = null, progress = 0, countText = '', countAge = 0, reduced = false }) {
-  const { size, y, gap } = layout(w, h);
+export function drawScene(c, w, h, { background, poop = null, progress = 0, lift = 0, countText = '', countAge = 0, reduced = false }) {
+  const { size, y, gap, startY } = sceneLayout(w, h);
   c.save();
   c.beginPath();
   c.rect(gap.x - 6, 0, gap.width + 12, h);
   c.clip();
   drawBack(c, background, w, h, gap);
-  if (poop) drawPoop(c, poop, { x: w / 2 + passOffset(progress, gap.width, size, inkOf(poop)), y, size });
+  if (poop) drawPoop(c, poop, { x: w / 2 + passOffset(progress, gap.width, size, inkOf(poop)), y: y - lift * size, size });
   c.restore();
   drawFront(c, background, w, h, gap);
-  if (countText) drawCount(c, w, h, countText, countAge, reduced);
+  if (countText) drawCount(c, w, h, startY, countText, countAge, reduced);
 }
