@@ -32,9 +32,11 @@ body {
   inset: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) auto max(12px, env(safe-area-inset-left));
   display: flex;
   justify-content: space-between;
-  pointer-events: none;
+  align-items: center;
+  height: 40px;
 }
-#hud span { padding: 3px 14px; background: var(--cream); border: 3px solid var(--ink); border-radius: 99px; font-size: 16px; }
+#hud p { padding: 3px 12px; background: var(--cream); border: 3px solid var(--ink); border-radius: 99px; font-size: 14px; white-space: nowrap; }
+#hud button { min-width: 78px; min-height: 40px; padding: 2px 8px; font-size: 14px; box-shadow: none; }
 
 .screen {
   position: absolute;
@@ -118,7 +120,8 @@ legend { padding: 0; margin-bottom: 6px; }
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  /* 上は、やめる・音のバーの分を空ける */
+  padding: calc(max(10px, env(safe-area-inset-top)) + 46px) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   background: var(--cream);
 }
 #answer h2 { flex: none; margin: 0 0 8px; outline: none; font-size: 21px; line-height: 1.3; }

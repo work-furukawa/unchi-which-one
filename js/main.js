@@ -95,7 +95,6 @@ function showChoices() {
     button.dataset.id = id;
     return button;
   }));
-  $('hud').hidden = true;
   show('answer');
   fitChoices();
   $('answer-title').focus({ preventScroll: true });
@@ -119,6 +118,7 @@ function choose(id, button) {
   if (correct === null) return;
   if (!correct) return showResult(id);
   audio.correct();
+  updateHud();
   button.classList.add('correct');
   for (const other of $('choices').children) other.disabled = true;
   $('answer-title').textContent = `せいかい！ ${session.streak}連続`;
@@ -127,6 +127,7 @@ function choose(id, button) {
 
 function showResult(chosen) {
   enter('finished');
+  $('hud').hidden = true;
   audio.wrong();
   if (session.isRecord) audio.record();
   $('result-badge').textContent = session.isRecord ? '新記録！' : 'ざんねん！';
@@ -201,15 +202,19 @@ function refreshBackgrounds() {
   }
 }
 
+const soundButtons = document.querySelectorAll('.toggle-sound');
 function refreshSound() {
-  $('toggle-sound').textContent = settings.muted ? '音：オフ' : '音：オン';
+  for (const button of soundButtons) button.textContent = settings.muted ? '音：オフ' : '音：オン';
 }
 
-$('toggle-sound').addEventListener('click', () => {
-  store.updateSettings({ muted: !settings.muted });
-  audio.setMuted(settings.muted);
-  refreshSound();
-});
+for (const button of soundButtons) {
+  button.addEventListener('click', () => {
+    store.updateSettings({ muted: !settings.muted });
+    audio.setMuted(settings.muted);
+    refreshSound();
+  });
+}
+$('quit').addEventListener('click', openTitle);
 $('open-settings').addEventListener('click', () => show('settings'));
 $('close-settings').addEventListener('click', openTitle);
 $('retry').addEventListener('click', () => startGame(difficulty));
