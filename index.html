@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>うんちどーれだ？</title>
+  <meta name="description" content="隙間を一瞬で駆け抜けたうんちを当てる、ひとり用ゲーム">
+  <meta name="theme-color" content="#6b3a16">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="game">
+    <canvas id="stage" aria-label="ゲーム画面"></canvas>
+
+    <p id="hud" hidden><span id="hud-difficulty"></span><span id="hud-streak"></span></p>
+
+    <section id="title" class="screen">
+      <header class="brand">
+        <img src="assets/logo.svg" alt="艦長" width="74" height="96">
+        <h1>うんち<br>どーれだ？</h1>
+      </header>
+      <div class="card">
+        <p class="lead">隙間を駆け抜けたのは、どのうんち？</p>
+        <div id="difficulties"></div>
+      </div>
+      <div class="row">
+        <button id="open-settings" class="sub" type="button">設定</button>
+        <button id="toggle-sound" class="sub" type="button"></button>
+      </div>
+    </section>
+
+    <section id="settings" class="screen" hidden>
+      <div class="card">
+        <h2>設定</h2>
+        <fieldset><legend>背景</legend><div id="backgrounds"></div></fieldset>
+        <button id="close-settings" class="main" type="button">タイトルへ</button>
+      </div>
+    </section>
+
+    <section id="answer" hidden>
+      <h2 id="answer-title" tabindex="-1" aria-live="polite"></h2>
+      <div id="choices"></div>
+    </section>
+
+    <section id="result" class="screen" hidden>
+      <div class="card">
+        <div aria-live="polite">
+          <p id="result-badge"></p>
+          <p id="result-streak"></p>
+          <p id="result-best"></p>
+        </div>
+        <div id="compare">
+          <figure><figcaption>正解</figcaption><canvas id="right-poop" width="240" height="240"></canvas><span id="right-name"></span></figure>
+          <figure><figcaption>あなたの答え</figcaption><canvas id="wrong-poop" width="240" height="240"></canvas><span id="wrong-name"></span></figure>
+        </div>
+        <div class="row">
+          <button id="retry" class="main" type="button">もう一度</button>
+          <button id="to-title" class="sub" type="button">タイトルへ</button>
+        </div>
+      </div>
+    </section>
+    <noscript>このゲームを遊ぶには JavaScript を有効にしてください。</noscript>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
