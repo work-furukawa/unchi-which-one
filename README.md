@@ -2,6 +2,8 @@
 
 隙間を一瞬で駆け抜けたうんちがどれだったかを当てるゲームです。何問続けて正解できるか、自己ベストを目指して遊べます。
 
+**▶ 遊ぶ: https://work-furukawa.github.io/unchi-which-one/**
+
 | <img src="assets/icon-pc.svg" width="72" alt=""> | <img src="assets/icon-phone.svg" width="72" alt=""> |
 |:---:|:---:|
 | PC | スマホ |
